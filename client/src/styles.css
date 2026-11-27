@@ -199,6 +199,9 @@ em, .italic { font-family: var(--serif); font-style: italic; }
 .date-row h3 a:hover { text-decoration: underline; text-decoration-color: var(--honey); }
 .date-row .meta { color: var(--ink-2); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: center; }
 .date-row .meta svg { width: 15px; height: 15px; display: inline; vertical-align: -2px; margin-right: 4px; }
+.date-row .reserve { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding-top: 0.7rem; border-top: 1px dashed var(--line); }
+.date-row .reserve > span { color: var(--ink-2); font-size: 0.92rem; flex-basis: 100%; }
+.date-row .reserve a { overflow-wrap: anywhere; }
 .date-row .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 @media (min-width: 760px) { .date-row { grid-template-columns: auto 1fr auto; } .date-row .acts { grid-column: auto; justify-content: flex-end; } }
 .month-h { font: 600 0.82rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ember); margin: 2rem 0 0.8rem; }

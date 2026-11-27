@@ -47,7 +47,7 @@ const PAGE_DESCRIPTIONS = {
   '': 'Cestovatelské přednášky pro školy, knihovny i veřejnost, knihy, film a fotografie. Příběhy Zdeňka Vacka z cest po Severu, Americe a Azorách.',
   Knihy: 'Knihy Zdeňka Vacka o cestách autostopem, setkáních a příbězích z různých koutů světa. Objednejte si výtisk přímo od autora.',
   Přednášky: 'Cestovatelské přednášky pro školy, knihovny a veřejnost. Vyberte si téma a objednejte program od Zdeňka Vacka.',
-  'Kalendář přednášek': 'Aktuální termíny cestovatelských přednášek Zdeňka Vacka. Najděte nejbližší besedu a rezervujte si místo.',
+  'Kalendář přednášek': 'Aktuální termíny cestovatelských přednášek Zdeňka Vacka. Najděte nejbližší besedu a zarezervujte si místo telefonicky nebo e-mailem.',
   'Film a foto': 'Filmy, fotografie a další tvorba cestovatele a autora Zdeňka Vacka.',
   Hry: 'Hry a interaktivní projekty Zdeňka Vacka pro zábavu i poznávání.',
   'O mně': 'Poznejte cestovatele, autora a přednášejícího Zdeňka Vacka z Plzně a jeho příběhy z cest.',
@@ -673,7 +673,9 @@ function PageIntro({ eyebrow, title, children }) {
 }
 
 function DateRow({ l, programs }) {
-  const openInquiry = useInquiry();
+  const { content } = useContent();
+  const s = content.settings;
+  const subj = `${l.name} – ${fmtDate(l.date)} ${fmtTime(l.time)}${l.place ? ' – ' + l.place : ''}`;
   const prog = programs.find((p) => p.slug === l.program_slug);
   const diff = daysUntil(l.date);
   const past = diff < 0;
@@ -695,13 +697,15 @@ function DateRow({ l, programs }) {
         <span className="chip honey">{when}</span>
         <span className={`chip ${l.available ? 'ok' : 'no'}`}>{l.available ? 'Volno' : 'Obsazeno'}</span>
         {!past && <a className="btn ghost small" href={`/api/lectures/${l.id}/ics`}><Icon n="download" /> Do kalendáře</a>}
-        {!past && (
-          <button className="btn small honey" disabled={!l.available}
-            onClick={() => openInquiry({ kind: 'rezervace', subject: `${l.name} – ${fmtDate(l.date)} ${fmtTime(l.time)}${l.place ? ' – ' + l.place : ''}` })}>
-            Zarezervovat
-          </button>
-        )}
       </div>
+      {!past && l.available && (
+        <div className="reserve">
+          <span>Rezervace místa: zavolejte, pošlete SMS nebo napište e-mail Zdeňkovi</span>
+          <a className="btn small honey" href={phoneHref(s.phone)}><Icon n="phone" /> {s.phone}</a>
+          <a className="btn small ghost" href={'sms:' + String(s.phone || '').replace(/[^\d+]/g, '')}>SMS</a>
+          <a className="btn small ghost" href={`mailto:${s.email}?subject=${encodeURIComponent('Rezervace: ' + subj)}`}><Icon n="mail" /> {s.email}</a>
+        </div>
+      )}
     </article>
   );
 }
@@ -1072,7 +1076,7 @@ function Calendar() {
   return (
     <>
       <PageIntro eyebrow="Kalendář" title="Kde se potkáme">
-        Veřejné přednášky a besedy. U každého termínu si můžete zarezervovat místo nebo si ho uložit do kalendáře v telefonu.
+        Veřejné přednášky a besedy. Místo si zarezervujete telefonicky, SMS nebo e-mailem přímo u Zdeňka. Každý termín si můžete uložit i do kalendáře v telefonu.
       </PageIntro>
       <div className="wrap" style={{ paddingBottom: '5rem' }}>
         <div className="seg" role="tablist" aria-label="Termíny">
